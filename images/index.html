@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff6f91, #ff9671);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.container-main {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  width: 90%;
+  flex-wrap: wrap;
+}
+
+.container-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.box {
+  position: relative;
+  height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  transition: opacity 0.6s;
+}
+
+.box.open .cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  transition: transform 0.6s;
+}
+
+.box.open img {
+  transform: scale(1);
+}
+
+/* Message and Card Styles */
+.side-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message {
+  font-size: 1.2em;
+  line-height: 1.6;
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.card {
+  background: #fff;
+  color: #ff4f7a;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-main">
+
+  <!-- Images -->
+  <div class="container-images">
+
+    <div class="box" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 💌</div>
+      <img src="images/photo1.jpeg" alt="Surprise 1">
+    </div>
+
+    <div class="box" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal ❤️</div>
+      <img src="images/photo2.jpeg" alt="Surprise 2">
+    </div>
+
+    <div class="box" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 🎁</div>
+      <img src="images/photo3.jpeg" alt="Surprise 3">
+    </div>
+
+  </div>
+
+  <!-- Message + Card -->
+  <div class="side-content">
+
+    <!-- Big Romantic Message -->
+    <div class="message">
+      <p>
+        From the moment you walked into my life,<br>
+        everything started feeling softer, warmer, and more real.<br><br>
+
+        You are my favorite thought in quiet moments,<br>
+        my smile without a reason,<br>
+        and my calm in every storm.<br><br>
+
+        Every heartbeat of mine carries your name,<br>
+        and every dream I see somehow leads back to you.<br><br>
+
+        This isn’t just a Valentine’s message —<br>
+        it’s a promise.<br><br>
+
+        To choose you on ordinary days,<br>
+        to hold you through difficult nights,<br>
+        and to love you louder with every passing year.<br><br>
+
+        Today, tomorrow, and always —<br>
+        <strong>it’s you. ❤️</strong>
+      </p>
+    </div>
+
+    <!-- I Love You Card -->
+    <div class="card">
+      I LOVE YOU 💖
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

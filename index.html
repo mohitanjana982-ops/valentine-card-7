@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<style>
+/* Body Styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Fancy Valentine Heading */
+.fancy-heading {
+  text-align: center;
+  font-size: 5em;
+  font-family: 'Cursive', 'Brush Script MT', sans-serif;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b, #ffaf7b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 50px;
+  letter-spacing: 5px;
+  text-shadow: 4px 4px 15px rgba(0,0,0,0.4);
+  animation: pulse 2s infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Main Container: two vertical columns */
+.container-main {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Image Column */
+.column-images {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Message Column */
+.column-message {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Box Styles for all items */
+.box {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Overlay Cover */
+.cover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  font-weight: bold;
+  color: white;
+  transition: opacity 0.6s;
+  z-index: 2;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+/* Hide overlay on click */
+.box.open .cover {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Images: full width, proportional height */
+.box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scale(1.1);
+  transition: transform 0.6s, filter 0.6s, opacity 0.6s;
+  filter: brightness(0);
+  opacity: 0;
+  border-radius: 20px;
+}
+
+/* Reveal image */
+.box.open img {
+  transform: scale(1);
+  filter: brightness(1);
+  opacity: 1;
+}
+
+/* Message Styling */
+.box.message .content-inner {
+  font-size: 1.3em;
+  line-height: 1.6;
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 20px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* Reveal message */
+.box.message.open .content-inner {
+  opacity: 1;
+}
+
+/* Card Styling */
+.box.card .content-inner {
+  background: #fff;
+  color: #ff4f7a;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 2em;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s, opacity 0.6s;
+  opacity: 0;
+}
+
+/* Reveal card */
+.box.card.open .content-inner {
+  opacity: 1;
+}
+
+.box.card:hover .content-inner {
+  transform: scale(1.05);
+}
+
+.card .pronunciation {
+  font-size: 0.5em;
+  color: #ff7eb3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Fancy Big Valentine Heading -->
+<h1 class="fancy-heading">💖 Happy Valentine’s Day 💖</h1>
+
+<div class="container-main">
+
+  <!-- Image Column -->
+  <div class="column-images">
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 💌</div>
+      <img src="images/photo1.jpeg" alt="Surprise 1">
+    </div>
+
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal ❤️</div>
+      <img src="images/photo2.jpeg" alt="Surprise 2">
+    </div>
+
+    <div class="box image" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal 🎁</div>
+      <img src="images/photo3.jpeg" alt="Surprise 3">
+    </div>
+  </div>
+
+  <!-- Message Column -->
+  <div class="column-message">
+    <div class="box message" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal Your Message 💌</div>
+      <div class="content-inner">
+        From the moment you walked into my life,<br>
+        everything started feeling softer, warmer, and more real.<br><br>
+
+        You are my favorite thought in quiet moments,<br>
+        my smile without a reason,<br>
+        and my calm in every storm.<br><br>
+
+        Every heartbeat of mine carries your name,<br>
+        and every dream I see somehow leads back to you.<br><br>
+
+        This isn’t just a Valentine’s message —<br>
+        it’s a promise.<br><br>
+
+        To choose you on ordinary days,<br>
+        to hold you through difficult nights,<br>
+        and to love you louder with every passing year.<br><br>
+
+        Today, tomorrow, and always —<br>
+        <strong>it’s you. ❤️</strong>
+      </div>
+    </div>
+
+    <div class="box card" onclick="this.classList.toggle('open')">
+      <div class="cover">Tap to Reveal the Card 💖</div>
+      <div class="content-inner">
+        म तिमीलाई माया गर्छु<br>
+        <span class="pronunciation">(Ma timīlāī māyā garchu)</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
